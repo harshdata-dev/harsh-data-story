@@ -130,7 +130,7 @@ function Intro() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
-              <a href={resume.url} download="Harsh-Resume.pdf">
+              <a href={resume} download="Harsh-Resume.pdf">
                 <Download className="size-4" /> Download resume
               </a>
             </Button>
