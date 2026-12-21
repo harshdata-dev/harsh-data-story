@@ -1,8 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+} from "lucide-react";
 
 import headshot from "@/assets/harsh-headshot.jpg.asset.json";
+import resume from "@/assets/harsh-resume.pdf.asset.json";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,12 +22,11 @@ import {
   profile,
   projects,
   skills,
-  stats,
 } from "@/lib/profile";
 
 const TITLE = "Harsh — Data Analyst | Power BI, Tableau, SQL, Python";
 const DESCRIPTION =
-  "Data analyst in Guelph, Ontario with an MSc in Data Science. Dashboards, KPI reporting and pipelines across 366K+ transactions and $38M+ in revenue.";
+  "Data analyst with 2+ years of experience and an MSc in Data Science. Power BI and Tableau dashboards, KPI reporting, SQL and Python.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,7 +62,7 @@ function Index() {
       <footer className="border-t">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm text-muted-foreground sm:px-8">
           <span>© {new Date().getFullYear()} Harsh</span>
-          <span className="font-mono text-xs">Guelph, Ontario</span>
+          <span className="font-mono text-xs">Data Analyst</span>
         </div>
       </footer>
     </div>
@@ -99,7 +108,7 @@ function Intro() {
         <div className="animate-rise">
           <p className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 font-mono text-xs font-medium tracking-wide uppercase">
             <span className="size-2 rounded-full bg-primary" />
-            {profile.role} · {profile.location}
+            {profile.role} · {profile.experience}
           </p>
           <h1 className="mt-6 text-5xl leading-[1.02] font-extrabold text-balance sm:text-6xl lg:text-7xl">
             I turn raw data into{" "}
@@ -109,7 +118,8 @@ function Intro() {
             people act on.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            I'm Harsh, a data analyst with a Master's in Data Science. I build Power BI and Tableau
+            I'm Harsh, a data analyst with 2+ years of experience and a Master's in Data Science. I
+            build Power BI and Tableau
             dashboards, write the SQL and Python behind them, and document the numbers so teams can
             trust them.
           </p>
@@ -120,8 +130,8 @@ function Intro() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
-              <a href={`mailto:${profile.email}`}>
-                <Mail className="size-4" /> Email me
+              <a href={resume.url} download="Harsh-Resume.pdf">
+                <Download className="size-4" /> Download resume
               </a>
             </Button>
           </div>
@@ -142,18 +152,6 @@ function Intro() {
           />
         </div>
       </div>
-
-      <dl className="animate-rise mt-16 grid grid-cols-2 overflow-hidden rounded-3xl border bg-card [animation-delay:220ms] lg:grid-cols-4">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="border-b border-r p-6 last:border-r-0 sm:p-8 lg:border-b-0 [&:nth-child(2)]:border-r-0 lg:[&:nth-child(2)]:border-r [&:nth-child(n+3)]:border-b-0"
-          >
-            <dd className="font-mono text-3xl font-bold text-primary sm:text-4xl">{stat.value}</dd>
-            <dt className="mt-2 text-sm text-muted-foreground">{stat.label}</dt>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }
@@ -175,7 +173,7 @@ function About() {
         <SectionHeading
           index="02 / About"
           title="Analyst first, builder second."
-          intro="1.5+ years across analyst, reporting and BI roles. I care about two things: numbers that are right, and reports people actually use."
+          intro="2+ years across analyst, reporting and BI roles. I care about two things: numbers that are right, and reports people actually use."
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -199,9 +197,7 @@ function About() {
                       <p className="font-semibold">{item.degree}</p>
                       <p className="font-mono text-xs text-muted-foreground">{item.period}</p>
                     </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {item.school} · {item.place}
-                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">{item.school}</p>
                   </li>
                 ))}
               </ul>
@@ -241,24 +237,29 @@ function Work() {
     <section id="work" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
       <SectionHeading
         index="03 / Projects & Experience"
-        title="Work with numbers attached."
-        intro="Dashboards I've shipped and the roles where I learned to ship them."
+        title="Work you can open and inspect."
+        intro="Dashboards I've shipped, each linked to its code, and the roles where I learned to ship them."
       />
 
       <h3 className="mt-14 text-2xl font-bold">Projects</h3>
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         {projects.map((project) => (
-          <article
+          <a
             key={project.name}
-            className="flex flex-col rounded-3xl border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lift sm:p-8"
+            href={project.repo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${project.name}: open the GitHub repository`}
+            className="group flex flex-col rounded-3xl border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lift focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden sm:p-8"
           >
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="font-mono text-4xl font-bold text-primary">{project.metric}</p>
-              <p className="shrink-0 font-mono text-xs text-muted-foreground">{project.date}</p>
+            <div className="flex items-start justify-between gap-4">
+              <p className="font-mono text-xs text-muted-foreground">{project.date}</p>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowUpRight className="size-4" />
+              </span>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{project.metricLabel}</p>
-            <h4 className="mt-5 font-display text-xl font-bold">{project.name}</h4>
-            <p className="mt-2 flex-1 leading-relaxed text-muted-foreground">{project.summary}</p>
+            <h4 className="mt-3 font-display text-2xl font-bold">{project.name}</h4>
+            <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{project.summary}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {project.stack.map((tool) => (
                 <li
@@ -269,7 +270,10 @@ function Work() {
                 </li>
               ))}
             </ul>
-          </article>
+            <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <Github className="size-4" /> View on GitHub
+            </p>
+          </a>
         ))}
       </div>
       <a
@@ -290,7 +294,6 @@ function Work() {
           >
             <div>
               <p className="font-mono text-sm font-bold text-primary">{job.period}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{job.place}</p>
             </div>
             <div>
               <h4 className="font-display text-xl font-bold">{job.title}</h4>
@@ -345,8 +348,8 @@ function Contact() {
         <h2 className="mt-3 max-w-2xl text-4xl font-extrabold text-balance sm:text-6xl">
           Have data that needs answers? Let's talk.
         </h2>
-        <p className="mt-5 flex items-center gap-2 text-lg">
-          <MapPin className="size-5 shrink-0" /> Based in {profile.location}
+        <p className="mt-5 max-w-xl text-lg">
+          Open to data analyst, reporting and BI roles. Email is the fastest way to reach me.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -368,6 +371,13 @@ function Contact() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={resume.url}
+            download="Harsh-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-highlight-foreground px-5 py-3 font-semibold transition-colors hover:bg-highlight-foreground hover:text-highlight"
+          >
+            <Download className="size-4" /> Resume
+          </a>
           <a
             href={profile.linkedin}
             target="_blank"
