@@ -11,8 +11,8 @@ import {
   Mail,
 } from "lucide-react";
 
-import headshot from "@/assets/harsh-headshot.jpg.asset.json";
-import resume from "@/assets/harsh-resume.pdf.asset.json";
+import headshot from "@/assets/Headshot.jpeg";
+import resume from "@/assets/Resume-13.pdf";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -143,7 +143,7 @@ function Intro() {
             className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-primary"
           />
           <img
-            src={headshot.url}
+            src={headshot}
             alt="Portrait of Harsh"
             width={880}
             height={1026}
@@ -372,7 +372,7 @@ function Contact() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={resume.url}
+            href={resume}
             download="Harsh-Resume.pdf"
             className="inline-flex items-center gap-2 rounded-full border-2 border-highlight-foreground px-5 py-3 font-semibold transition-colors hover:bg-highlight-foreground hover:text-highlight"
           >
